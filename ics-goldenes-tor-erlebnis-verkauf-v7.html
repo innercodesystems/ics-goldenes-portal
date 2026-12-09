@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101716">
+<title>ICS Portal · Das goldene Tor</title>
+<style>
+:root{--gold:#D4A03A;--cream:#fffdf8;--ink:#161b19}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+[hidden]{display:none!important}
+header{background:#101716;color:white;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:12px;letter-spacing:.13em;font-weight:800}
+.brand small{display:block;color:#e5bb65;font-size:9px;margin-top:5px;letter-spacing:.15em}
+.home{border:1px solid #fff5;border-radius:30px;padding:10px 12px;font-size:12px}
+.hero{background:#101716;color:white;text-align:center;padding:34px 15px 42px}
+.eyebrow{font-size:11px;color:#D4A03A;letter-spacing:.18em;font-weight:700}
+.hero h1{font:normal clamp(34px,7vw,62px) Georgia,serif;margin:12px auto 9px}
+.hero p{font-size:14px;line-height:1.55;color:#e4dfd2;margin:0 auto 20px;max-width:500px}
+.scene{width:min(92vw,440px);height:min(112vw,535px);max-height:535px;position:relative;margin:0 auto 18px;overflow:hidden;border-radius:140px 140px 12px 12px;background-image:url('ics-tor-geschlossen.webp');background-size:100% 100%;background-position:center;box-shadow:0 15px 55px #000b;isolation:isolate}
+.vista{position:absolute;inset:12% 15% 16%;background:url('ics-tor-ausblick.webp') center/cover;border-radius:48% 48% 3px 3px;opacity:0;transition:opacity .5s}
+.panel{position:absolute;top:12%;bottom:16%;width:35%;z-index:2;backface-visibility:hidden;transition:transform 2.2s cubic-bezier(.2,.75,.2,1),opacity 1.9s}
+.panel.left{left:15%;transform-origin:left center;background:url('ics-tor-geschlossen.webp') 24% 48%/285% 138%}
+.panel.right{right:15%;transform-origin:right center;background:url('ics-tor-geschlossen.webp') 76% 48%/285% 138%}
+.scene.open .vista{opacity:1}
+.scene.open .left{transform:perspective(500px) rotateY(-110deg);opacity:.55}
+.scene.open .right{transform:perspective(500px) rotateY(110deg);opacity:.55}
+.scene.enter{animation:enter 1s ease forwards}
+@keyframes enter{to{transform:scale(1.35);opacity:0}}
+.primary{background:linear-gradient(110deg,#f1c76d,#D4A03A);border:0;border-radius:32px;padding:15px 27px;font-weight:800;color:#20160a;cursor:pointer;min-height:52px;box-shadow:0 6px 25px #d4a03a44}
+.primary:disabled{opacity:.8}
+.hint{font-size:11px;color:#d0c6b5;margin-top:12px}
+.intro{text-align:center;padding:56px 18px 24px}
+.intro h2{font:normal clamp(29px,5vw,45px) Georgia,serif;margin:10px}
+.intro p{color:#5b605c;font-size:14px;line-height:1.6}
+.gallery{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 18px 70px}
+.tile{display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 26px #1e160e20;border:1px solid #d4a03a30;transition:transform .2s}
+.tile:hover{transform:translateY(-4px)}
+.tile img{width:100%;aspect-ratio:1.45;object-fit:cover;display:block}
+.tilebody{padding:17px}
+.tile h3{font:normal 23px Georgia,serif;margin:0 0 8px}
+.tile p{font-size:13px;line-height:1.6;color:#5c625c;margin:0 0 14px}
+.tile span{font-size:12px;color:#8b5c15;font-weight:800}
+.note{max-width:720px;margin:-35px auto 50px;padding:0 20px;font-size:12px;line-height:1.6;color:#6c7069;text-align:center}
+footer{background:#101716;color:#c5c8c0;text-align:center;padding:32px 15px;font-size:12px}
+footer a{text-decoration:underline;margin:0 9px}
+a:focus-visible,button:focus-visible{outline:3px solid #D4A03A;outline-offset:3px}
+@media(max-width:800px){
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile h3{font-size:20px}
+.tilebody{padding:13px}
+.tile p{font-size:12px}
+}
+@media(max-width:390px){
+.scene{height:400px}
+.gallery{grid-template-columns:1fr}
+.tile img{aspect-ratio:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+.panel,.vista{transition:none}
+.scene.enter{animation:none}
+html{scroll-behavior:auto}
+}
+.tile[data-pending-link="true"]{cursor:default}
+.tile[data-pending-link="true"] span{color:#6b6b62}
+.scene{background-repeat:no-repeat}
+.gate-reset{display:none;margin:13px auto 0;background:transparent;color:#e8d4a7;border:1px solid #d4a03a80;border-radius:24px;padding:9px 18px;cursor:pointer}
+.gate-reset.visible{display:block}
+.tile img{background:#eee6d7}
+footer a{display:inline-block;margin-top:8px}
+@media(max-width:600px){
+.hero{padding-top:28px}
+.scene{width:min(94vw,410px);height:min(118vw,485px)}
+.gallery{gap:12px}
+.tile img{aspect-ratio:1.2}
+.tile h3{font-size:19px}
+.tile p{min-height:unset}
+.tilebody{padding:13px}
+}
+@media(max-width:390px){
+.gallery{grid-template-columns:1fr}
+.tile img{aspect-ratio:1.65}
+}
+
+.trailer-trigger{display:block;margin:14px auto 0;background:transparent;color:#e8d4a7;border:1px solid #d4a03a80;border-radius:24px;padding:10px 20px;cursor:pointer}
+.trailer-dialog{width:min(92vw,720px);max-height:90vh;border:1px solid #D4A03A;border-radius:18px;background:#101716;color:#fff;padding:16px;text-align:center}.trailer-dialog::backdrop{background:#000c}.trailer-dialog video{display:block;width:100%;max-height:65vh;margin:12px auto}.trailer-dialog button{background:transparent;color:#e8d4a7;border:1px solid #D4A03A;border-radius:24px;padding:10px 18px;cursor:pointer}
+
+:root{color-scheme:light} body.dark{color-scheme:dark;--cream:#101716;--ink:#f4ead8} body.dark .tile,body.dark .offer{background:#1b2421;color:#f4ead8} body.dark .tile p,body.dark .intro p,body.dark .offer p{color:#d2c9b8} body.dark .tile span{color:#e5bb65}
+.theme-toggle{background:transparent;color:inherit;border:1px solid #d4a03a80;border-radius:30px;padding:9px 13px;cursor:pointer}.nav-world{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 16px 30px}.nav-world a{border:1px solid #D4A03A;border-radius:30px;padding:12px 18px;font-size:13px;font-weight:700}.world-heading{max-width:760px;margin:0 auto;text-align:center;padding:35px 20px 24px}.world-heading h2{font:normal clamp(30px,5vw,46px) Georgia,serif;margin:12px 0}.world-heading p{line-height:1.6}.offers{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;padding:0 18px 45px}.offer{background:#fff;border:1px solid #d4a03a55;border-radius:18px;padding:24px;box-shadow:0 6px 26px #1e160e12}.offer h3{font:normal 25px Georgia,serif;margin:12px 0}.offer p{font-size:14px;line-height:1.6;color:#5c625c}.offer a{display:inline-block;margin-top:12px;border-bottom:1px solid #D4A03A;padding-bottom:5px;font-weight:700}.offer small{color:#a67a29;font-weight:700;letter-spacing:.08em}.offer .price{font-size:24px;font-weight:700}.offer .pending{font-size:12px;opacity:.8}.backtop{text-align:center;padding:0 20px 40px}.backtop a{border-bottom:1px solid #D4A03A} @media(max-width:500px){header{flex-wrap:wrap}.brand{flex:1}.theme-toggle{font-size:12px}}
+
+.coregrid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 18px 30px}.coretile{min-height:240px;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(0deg,#101716f5,#10171622),var(--photo) center/cover;color:#fff;border:1px solid #D4A03A80}.coretile div{padding:18px}.coretile small{color:#f1c76d;letter-spacing:.12em;font-weight:800}.coretile h3{font:normal 25px Georgia,serif;margin:10px 0}.coretile span{font-size:12px;color:#f1c76d}.offerphoto{width:calc(100% + 48px);margin:-24px -24px 18px;aspect-ratio:1.65;object-fit:cover;display:block}.offer{overflow:hidden}.featured{border:2px solid #D4A03A}.benefits{font-size:14px;line-height:1.9}.offer .pending{border-top:1px solid #d4a03a55;padding-top:12px}.nav-world{position:sticky;top:0;z-index:5;background:var(--cream);padding:12px 8px;box-shadow:0 4px 15px #0001}.nav-world a{background:var(--cream)}[id]{scroll-margin-top:100px}@media(max-width:800px){.coregrid{grid-template-columns:repeat(2,minmax(0,1fr))}.coretile{min-height:210px}.coretile h3{font-size:22px}}@media(max-width:390px){.coretile{min-height:185px}.coretile div{padding:12px}.coretile h3{font-size:19px}.nav-world a{font-size:11px;padding:8px 10px}}
+
+/* V3: responsive width and overflow correction */
+html,body{width:100%;max-width:100%;overflow-x:clip;margin:0}
+main,section,header,footer,.gallery,.offers,.coregrid,.world-heading,.nav-world{min-width:0;max-width:100%}
+.gallery>*,.offers>*,.coregrid>*,header>*,.coretile>div{min-width:0}
+.offer h3,.world-heading h2,.tile h3,.coretile h3,.offer a,.brand,.nav-world a{overflow-wrap:anywhere;word-break:normal}
+.offers{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+img,video{max-width:100%}
+.offerphoto{max-width:none}
+@media(max-width:600px){
+.offers,.gallery,.coregrid{grid-template-columns:minmax(0,1fr);width:100%;padding-left:16px;padding-right:16px}
+.offer{padding:18px;min-width:0}.offerphoto{width:calc(100% + 36px);margin:-18px -18px 16px}
+.offer h3{font-size:clamp(19px,5.5vw,25px)}.world-heading h2{font-size:clamp(25px,7vw,34px)}
+.nav-world{width:100%;flex-wrap:wrap}.nav-world a{max-width:100%}
+header{flex-wrap:wrap}.brand{flex:1 1 150px}.scene{max-width:100%}
+}
+
+/* V4 */
+.choicegrid{max-width:1120px;margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.choicegrid a{display:block;padding:20px;border:1px solid #d4a03a70;border-radius:16px;overflow-wrap:anywhere}.choicegrid strong{display:block;margin-bottom:8px}.choicegrid span{font-size:14px;line-height:1.5}.offer.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px}.offer.featured .offerphoto{width:100%;max-width:100%;margin:0;border-radius:12px;height:100%;min-height:220px;object-fit:cover}.offer.featured>div{min-width:0}.offer .cta{display:block;background:#D4A03A;color:#20160a;text-align:center;padding:14px;border-radius:12px;border:0}.offer details{margin:16px 0;line-height:1.6;font-size:14px}.offer summary{cursor:pointer;font-weight:700}.offer small{overflow-wrap:anywhere}body.dark .offer small{color:#e5bb65}@media(max-width:600px){.offer.featured{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px}.offer.featured .offerphoto{height:auto;min-height:0;aspect-ratio:1.65}.choicegrid{grid-template-columns:minmax(0,1fr)}}
+
+.guide{max-width:850px;margin:0 auto 36px;padding:22px;border:1px solid #D4A03A80;border-radius:20px;width:calc(100% - 36px);min-width:0}.guide h3{font:normal 26px Georgia,serif;margin:0 0 12px}.guidechoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.guidechoices button{background:transparent;color:inherit;border:1px solid #D4A03A80;border-radius:12px;padding:14px;text-align:left;cursor:pointer;overflow-wrap:anywhere}.guidechoices button[aria-pressed=true]{background:#D4A03A;color:#20160a}.guideout{padding:18px 0 0;line-height:1.6}.guideout a{display:inline-block;border-bottom:1px solid #D4A03A;margin:8px 12px 0 0;font-weight:700;overflow-wrap:anywhere}.freegrid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;padding:0 18px 35px}.freegrid .offer{min-width:0}.freegrid .offerphoto{width:100%}#wegweiser,#kostenlos,#report-angebot{scroll-margin-top:110px}@media(max-width:600px){.guidechoices,.freegrid{grid-template-columns:minmax(0,1fr)}.guide{padding:16px}}
+
+.gateway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1120px;margin:20px auto 36px;padding:0 18px}.gateway-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #D4A03A70;border-radius:20px;background:#171510;color:#f5e7c7;box-shadow:0 8px 24px #0002}.gateway-card img{width:100%;aspect-ratio:1.65;object-fit:cover;display:block}.gateway-card div{padding:16px;min-width:0}.gateway-card h3{font:normal 24px Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}.gateway-card p{font-size:14px;line-height:1.5;margin:0 0 10px;color:#ded5c4}.gateway-card span{color:#e7bb65;font-size:13px;font-weight:700}#welten{scroll-margin-top:120px}@media(max-width:650px){.gateway{grid-template-columns:minmax(0,1fr);gap:12px}.gateway-card{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);align-items:stretch}.gateway-card img{height:100%;min-height:130px;aspect-ratio:auto}.gateway-card div{padding:13px}.gateway-card h3{font-size:20px}.gateway-card p{font-size:13px}} 
+
+.offer .cta{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://www.innercodesystems.com/" target="_blank" rel="noopener noreferrer">INNER CODE SYSTEMS<small>VERSTEHEN · SPÜREN · HANDELN</small></a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">☾ Dunkel</button>
+<a class="home" href="https://www.innercodesystems.com/" target="_blank" rel="noopener noreferrer">Zur Website ↗</a>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">WILLKOMMEN IN DEINER ICS-WELT</div>
+<h1>Ein Tor. Viele Möglichkeiten.</h1>
+<p>Manchmal beginnt Veränderung mit einem einzigen Schritt.</p>
+<div class="scene" id="gate" role="img" aria-label="Natürliches altes Steintor mit Holztüren, die sich nach dem Klick öffnen">
+<div class="vista"></div>
+<div class="panel left"></div>
+<div class="panel right"></div>
+</div>
+<button class="primary" id="openGate" type="button">Das Tor öffnen &nbsp;→</button>
+<button type="button" class="trailer-trigger" id="trailerOpen">▶ Trailer ansehen · 27 Sek.</button>
+<div class="hint">Ohne Anmeldung · In deinem Tempo</div>
+<button type="button" class="gate-reset" id="resetGate">Tor erneut ansehen ↺</button>
+</section>
+
+<section id="entdecken" hidden>
+<div class="intro">
+<div class="eyebrow">DEIN WEG BEGINNT HIER</div>
+<h2>Entdecke deine ICS-Welt</h2>
+<p>Drei Wege. Du entscheidest, wohin deine Reise führt.</p>
+</div>
+<nav class="nav-world" aria-label="ICS Welten"><a href="#welten">Erlebniswelt</a><a href="#wegweiser">Mein Weg</a><a href="#kostenlos">Kostenlos</a><a href="#angebote">Angebotswelt</a><a href="#begleitung">Persönliche Begleitung</a></nav>
+<div class="gateway" aria-label="Drei Einstiege"><a class="gateway-card" href="#wegweiser"><img src="ics-galerie-2.webp" alt=""><div><h3>Finde deinen Weg</h3><p>Was bewegt dich gerade? Entdecke, was zu dir passt.</p><span>Weiter →</span></div></a><a class="gateway-card" href="#welten"><img src="ics-tor-ausblick.webp" alt=""><div><h3>Entdecke die Erlebniswelt</h3><p>Erkunde unsere Welten frei und in deinem Tempo.</p><span>Weiter →</span></div></a><a class="gateway-card" href="#angebote"><img src="ics-lebensbaum-2.webp" alt=""><div><h3>Entdecke unsere Angebote</h3><p>Digitale Produkte, Bücher und persönliche Begleitung.</p><span>Weiter →</span></div></a></div><div class="world-heading" id="wegweiser"><div class="eyebrow">DEIN INNERER KOMPASS</div><h2>Was bewegt dich gerade?</h2><p>Wähle, was dich anspricht. Du erhältst einen Vorschlag für deinen nächsten Schritt.</p></div><div class="guide"><div class="guidechoices" id="guidechoices"><button type="button" data-choice="klar" aria-pressed="false">Ich suche Klarheit</button><button type="button" data-choice="muster" aria-pressed="false">Ich möchte alte Muster verändern</button><button type="button" data-choice="selbst" aria-pressed="false">Ich möchte mich besser verstehen</button><button type="button" data-choice="ruhe" aria-pressed="false">Ich wünsche mir Ruhe und Begleitung</button></div><div class="guideout" id="guideout" aria-live="polite">Dein nächster Schritt darf klein sein.</div></div>
+<section class="core" id="welten" aria-label="Deine fünf Wege"><div class="world-heading"><div class="eyebrow">VERSTEHEN · SPÜREN · HANDELN</div><h2>Was brauchst du gerade für dich?</h2><p>Fünf Wege. Deine Entscheidung.</p></div><div class="coregrid"><a class="coretile" href="ics-innercode-erlebniswelt.html" style="--photo:url(ics-galerie-2.webp)"><div><small>INNER CODE</small><h3>Verstehe dich selbst</h3><span>Welt betreten →</span></div></a><a class="coretile" href="ics-bodycode-erlebniswelt.html" style="--photo:url(ics-galerie-3.webp)"><div><small>BODY CODE</small><h3>Spüre dich selbst</h3><span>Welt betreten →</span></div></a><a class="coretile" href="ics-actioncode-erlebniswelt.html" style="--photo:url(ics-galerie-8.webp)"><div><small>ACTION CODE</small><h3>Gestalte dein Leben</h3><span>Welt betreten →</span></div></a><a class="coretile" href="ics-reset-erlebniswelt.html" style="--photo:url(ics-galerie-1.webp)"><div><small>RESET</small><h3>Entdecke neue Möglichkeiten</h3><span>Welt betreten →</span></div></a><a class="coretile" href="https://www.innercodesystems.com/orientierung.html" style="--photo:url(ics-galerie-2.webp)"><div><small>ORIENTIERUNG</small><h3>Finde deine Richtung</h3><span>Welt betreten →</span></div></a></div></section><div class="world-heading" id="erlebnis"><div class="eyebrow">DEINE ENTDECKUNGSREISE</div><h2>Entdecken &amp; Erleben</h2></div><div class="gallery">
+
+<a class="tile" href="#muster-angebot">
+<img src="ics-galerie-1.webp" alt="Bildmotiv zu Raus aus alten Mustern" loading="lazy">
+<div class="tilebody">
+<h3>Raus aus alten Mustern</h3>
+<p>Erkenne Gedanken, Gefühle und Verhaltensweisen, die dich immer wieder in dieselben Situationen bringen. Entdecke, was dahintersteckt, und finde Schritt für Schritt deinen eigenen Weg zu bewusster Veränderung.</p>
+<span>Angebot entdecken →</span>
+</div>
+</a>
+
+<a class="tile" href="ICS-Kompasswelt-Panorama.html" target="_blank" rel="noopener noreferrer">
+<img src="ics-galerie-2.webp" alt="Bildmotiv zu Deine Kompasse" loading="lazy">
+<div class="tilebody">
+<h3>Deine Kompasse</h3>
+<p>Manchmal braucht es nur die richtigen Fragen, um wieder klarer zu sehen. Entdecke deine Werte, erkenne innere Blockaden und finde heraus, was dir wirklich wichtig ist. Unsere interaktiven Kompasse begleiten dich dabei.</p>
+<span>Kompasswelt entdecken →</span>
+</div>
+</a>
+
+<a class="tile" href="ics-bodycode-erlebniswelt.html" target="_blank" rel="noopener noreferrer">
+<img src="ics-galerie-3.webp" alt="Bildmotiv zu Body Code" loading="lazy">
+<div class="tilebody">
+<h3>Body Code</h3>
+<p>Dein Körper erzählt oft mehr, als Worte ausdrücken können. Entdecke Möglichkeiten, zur Ruhe zu kommen, deinen Körper bewusster wahrzunehmen und neue Entspannung zu erleben – durch Achtsamkeit, Körperarbeit und bewusste Berührung.</p>
+<span>BODY CODE entdecken →</span>
+</div>
+</a>
+
+<a class="tile" href="https://www.innercodesystems.com/tribe-to-tribe.html" target="_blank" rel="noopener noreferrer">
+<img src="ics-galerie-4.webp" alt="Bildmotiv zu Begegnungen" loading="lazy">
+<div class="tilebody">
+<h3>Begegnungen</h3>
+<p>Manchmal entsteht Veränderung durch eine echte Begegnung. Im TRIBE TO TRIBE – ICS Begegnungsraum findest du Platz für offene Gespräche, gegenseitiges Zuhören und menschliche Verbindung – ohne Leistungsdruck.</p>
+<span>TRIBE TO TRIBE öffnen →</span>
+</div>
+</a>
+
+<a class="tile" href="ics-akademie-erlebniswelt.html" target="_blank" rel="noopener noreferrer">
+<img src="ics-galerie-5.webp" alt="Bildmotiv zu ICS Akademie" loading="lazy">
+<div class="tilebody">
+<h3>ICS Akademie</h3>
+<p>Verstehen schafft neue Möglichkeiten. Entdecke Wissen, Methoden und praktische Übungen rund um persönliche Entwicklung, Gedanken, Gefühle und bewusste Veränderung. In deinem Tempo und mit Impulsen für deinen Alltag.</p>
+<span>ICS Akademie öffnen →</span>
+</div>
+</a>
+
+<a class="tile" href="https://www.innercodesystems.com/ics-entdecken.html" target="_blank" rel="noopener noreferrer">
+<img src="ics-galerie-6.webp" alt="Bildmotiv zu Entdecken & Erleben" loading="lazy">
+<div class="tilebody">
+<h3>Entdecken & Erleben</h3>
+<p>Manchmal bringt dich eine einzige Frage auf einen neuen Gedanken. Entdecke interaktive Spiele, spannende Fragen und kleine Erlebnisse, die dich zum Nachdenken, Ausprobieren und Entdecken deines inneren Codes einladen.</p>
+<span>ICS Entdecken öffnen →</span>
+</div>
+</a>
+
+
+<a class="tile" href="ics-spielewelt.html" target="_blank" rel="noopener noreferrer">
+<img src="ics-galerie-7.webp" alt="Goldene Schachfiguren als Symbol für spielerisches Entdecken" loading="lazy">
+<div class="tilebody">
+<h3>Spielerisch entdecken</h3>
+<p>Entdecke neue Perspektiven mit Freude und Neugier. Erlebe spielerische Entscheidungen, überraschende Fragen und interaktive Herausforderungen. Dein nächster Zug wartet auf dich.</p>
+<span>Spielewelt entdecken →</span>
+</div>
+</a>
+
+<a class="tile" href="ICS-To-do-Kalender.html" target="_blank" rel="noopener noreferrer">
+<img src="ics-galerie-8.webp" alt="Smartphone mit goldenen App-Symbolen und Kalender" loading="lazy">
+<div class="tilebody">
+<h3>Mein Alltag &amp; Organisation</h3>
+<p>Schaffe mehr Übersicht in deinem Alltag. Entdecke praktische digitale Helfer für deine Aufgaben, Termine und persönliche Organisation. Beginne mit deinem ICS To-do-Kalender.</p>
+<span>To-do-Kalender öffnen →</span>
+</div>
+</a>
+
+</div>
+
+
+<div class="world-heading" id="kostenlos"><div class="eyebrow">DEIN ERSTER SCHRITT</div><h2>Kostenlos entdecken</h2><p>Probiere aus, was dich stärkt – ohne Kaufentscheidung.</p></div><div class="freegrid"><article class="offer"><img class="offerphoto" src="ics-galerie-2.webp" alt="Symbolbild Orientierung" loading="lazy"><small>KOSTENLOS</small><h3>Werte-Kompass</h3><p>Entdecke, was dir wirklich wichtig ist.</p><a href="https://www.innercodesystems.com/werte-kompass/">Werte entdecken →</a></article><article class="offer"><img class="offerphoto" src="ics-galerie-6.webp" alt="Symbolbild Entdecken" loading="lazy"><small>KOSTENLOS</small><h3>Was nährt dich?</h3><p>Finde heraus, was dir im Alltag Kraft gibt.</p><a href="https://www.innercodesystems.com/was-naehrt-dich/">Jetzt ausprobieren →</a></article><article class="offer"><img class="offerphoto" src="ics-galerie-8.webp" alt="Symbolbild Alltag" loading="lazy"><small>DIGITALER BEGLEITER</small><h3>Dein persönlicher ICS Begleiter</h3><p>Entdecke Impulse und Übungen für deinen Alltag.</p><a href="https://app.innercodesystems.com/">Begleiter öffnen →</a></article></div><div class="world-heading" id="angebote"><div class="eyebrow">DEIN NÄCHSTER SCHRITT</div><h2>Deine ICS Angebotswelt</h2><p>Wenn dich ein Erlebnis berührt, kannst du deinen Weg vertiefen. Entdecke Möglichkeiten, die zu dir passen – in deinem Tempo.</p></div>
+<div class="choicegrid" aria-label="Wähle deinen Einstieg"><a href="#kostenlos"><strong>Kostenlos entdecken →</strong><span>Erste Impulse und interaktive Kompasse.</span></a><a href="#muster-angebot"><strong>Digital vertiefen →</strong><span>Selbstcoaching, Reports und Bücher.</span></a><a href="#begleitung"><strong>Persönlich weitergehen →</strong><span>Begegnung und Körperarbeit.</span></a></div>
+<div class="offers">
+<article class="offer featured" id="muster-angebot"><img class="offerphoto" src="ics-galerie-1.webp" alt="Symbolbild Veränderung" loading="lazy"><div><small>DIGITALE EXPERIENCE · EINMALIG</small><h3>Raus aus alten Mustern</h3><p>Warum lande ich immer wieder in denselben Situationen? Entdecke deine Muster und entwickle neue Handlungsmöglichkeiten – in deinem eigenen Tempo.</p><div class="price">19,95 €</div><p>Einführungspreis</p><div class="benefits">✓ 16 Themenbereiche zur Selbstreflexion<br>✓ Interaktive Übungen und Kompasse<br>✓ 21 Tage bewusst dranbleiben<br>✓ Persönliches Journal</div><details><summary>Was erwartet mich?</summary><p>Gedanken und Gefühle verstehen, Auslöser erkennen, Werte entdecken, Entscheidungen treffen, Selbstvertrauen stärken und ins Handeln kommen.</p></details><a class="cta" href="ICS-Kompasswelt-Panorama.html">Kostenlos die Kompasswelt entdecken →</a><p class="pending">Der direkte Kaufzugang wird noch eingerichtet.</p></div></article>
+<article class="offer" id="report-angebot"><img class="offerphoto" src="ics-lebensbaum-2.webp" alt="Lebensbaum als Symbol persönlicher Entwicklung" loading="lazy"><small>PERSÖNLICHER REPORT</small><h3>Dein persönlicher Inner Code</h3><p>Entdecke neue Perspektiven auf deine individuellen Eigenschaften und deine persönliche Entwicklung.</p><details><summary>Was ist enthalten?</summary><p>Ein persönlicher Report mit etwa 40–45 Seiten zur individuellen Selbstreflexion.</p></details><div class="price">49 €</div><p class="pending">Direkter Produktzugang folgt.</p></article>
+<article class="offer"><img class="offerphoto" src="ics-galerie-5.webp" alt="Symbolbild Wissen und Reflexion" loading="lazy"><small>WISSEN & REFLEXION</small><h3>99 INNER CODES</h3><p>Impulse zum Nachdenken, Entdecken und bewussten Gestalten deines Alltags.</p><p class="pending">Buchlink folgt.</p></article>
+</div>
+<div class="world-heading" id="begleitung"><div class="eyebrow">RAUM FÜR DICH</div><h2>Persönliche Begleitung</h2><p>Manche Schritte möchten wir nicht alleine gehen. Entdecke Raum für Begegnung, Körperwahrnehmung und Veränderung.</p></div>
+<div class="offers"><article class="offer"><img class="offerphoto" src="ics-galerie-3.webp" alt="Symbolbild Körperarbeit" loading="lazy"><small>BODY CODE</small><h3>Transformationsmassage</h3><p>Zeit für dich und bewusste Körperwahrnehmung im ICS Wirkungsraum in Überlingen.</p><div class="price">90 €</div><p>90 Minuten · vor Ort</p><a class="cta" href="https://cal.meetergo.com/peter-wicklein/transformationsmassage">Jetzt Termin buchen →</a><p><a href="https://www.innercodesystems.com/transformationsmassage.html">Massage kennenlernen →</a></p></article><article class="offer"><img class="offerphoto" src="ics-galerie-4.webp" alt="Symbolbild Begegnung" loading="lazy"><small>BEGEGNUNG</small><h3>TRIBE TO TRIBE</h3><p>Raum für Austausch, Zuhören und menschliche Verbindung.</p><div class="price">Kostenfrei</div><p>Monatliche Begegnung · bis zu 6 Plätze</p><a href="https://www.innercodesystems.com/tribe-to-tribe.html">Begegnungsraum öffnen →</a></article></div>
+<div class="offers"><article class="offer"><small>PERSÖNLICHER WEG</small><h3>Persönliche 1:1-Begleitung</h3><p>Gemeinsam Klarheit gewinnen und deinen nächsten Schritt finden.</p><a class="cta" href="https://www.innercodesystems.com/persoenliche-begleitung.html">Begleitung kennenlernen →</a></article></div><div class="world-heading"><h2>Dein Tempo. Deine Entscheidung.</h2><p>Du kannst jederzeit kostenlos weiter entdecken oder dich für eine Vertiefung entscheiden.</p></div><div class="backtop"><a href="#entdecken">Zurück zur Erlebniswelt ↑</a></div>
+</section>
+</main>
+<dialog class="trailer-dialog" id="trailerDialog" aria-label="Das Goldene Tor – Trailer">
+<button type="button" id="trailerClose">Schließen ×</button>
+<video id="trailerVideo" controls playsinline preload="none" src="ics-trailer.mp4"></video>
+<p>Deine Reise. Deine Entscheidung.</p>
+</dialog>
+<script>
+(()=>{const d=document.getElementById('trailerDialog'),v=document.getElementById('trailerVideo'),b=document.getElementById('trailerOpen');b.addEventListener('click',()=>{d.showModal();v.currentTime=0;v.play().catch(()=>{});});document.getElementById('trailerClose').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{v.pause();b.focus();});})();
+</script>
+<footer id="portalFooter" hidden>
+INNER CODE SYSTEMS · Dein innerer Code. Deine Richtung.
+<p>
+<a href="https://www.innercodesystems.com/" target="_blank" rel="noopener noreferrer">Startseite</a>
+<a href="https://www.innercodesystems.com/impressum.html" target="_blank" rel="noopener noreferrer">Impressum</a>
+<a href="https://www.innercodesystems.com/datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+</p>
+</footer>
+<script>
+(()=>{
+const b=document.getElementById('openGate');
+const g=document.getElementById('gate');
+const t=document.getElementById('entdecken');
+const reset=document.getElementById('resetGate');
+const footer=document.getElementById('portalFooter');
+let busy=false;
+let timers=[];
+
+function schedule(fn,delay){
+  const id=setTimeout(fn,delay);
+  timers.push(id);
+}
+
+document.querySelectorAll('[data-pending-link]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    alert('Diese ICS-Unterseite wird vor der Veröffentlichung noch direkt verlinkt.');
+  });
+});
+
+reset.addEventListener('click',()=>{
+  timers.forEach(clearTimeout);
+  timers=[];
+  busy=false;
+  b.disabled=false;
+  b.textContent='Das Tor öffnen →';
+  g.classList.remove('open','enter');
+  reset.classList.remove('visible');
+  t.hidden=true;
+  footer.hidden=true;
+  window.scrollTo({top:0,behavior:'instant'});
+});
+
+b.addEventListener('click',()=>{
+  if(busy)return;
+  busy=true;
+  b.disabled=true;
+  b.textContent='Das Tor öffnet sich …';
+  g.classList.add('open');
+
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  schedule(()=>{
+    if(!reduced)g.classList.add('enter');
+
+    schedule(()=>{
+      t.hidden=false;
+      footer.hidden=false;
+      b.textContent='Willkommen in deiner ICS-Welt';
+      reset.classList.add('visible');
+
+      requestAnimationFrame(()=>{
+        t.scrollIntoView({behavior:reduced?'auto':'smooth'});
+      });
+    },reduced?0:750);
+  },reduced?100:2200);
+});
+})();
+</script>
+<script>(()=>{const b=document.getElementById('themeToggle');function apply(d){document.body.classList.toggle('dark',d);b.textContent=d?'☀ Hell':'☾ Dunkel';b.setAttribute('aria-pressed',String(d));}try{apply(localStorage.getItem('icsPortalTheme')==='dark')}catch(e){}b.addEventListener('click',()=>{const d=!document.body.classList.contains('dark');apply(d);try{localStorage.setItem('icsPortalTheme',d?'dark':'light')}catch(e){}})})();</script><script>(()=>{const choices=document.getElementById('guidechoices'),out=document.getElementById('guideout');const routes={klar:['Beginne mit deinen Werten.','https://www.innercodesystems.com/werte-kompass/','Werte-Kompass öffnen','#kostenlos','Weitere kostenlose Impulse'],muster:['Erkunde deine Gedanken und Gewohnheiten.','https://www.innercodesystems.com/glaubenssatz-kompass.html','Glaubenssatz-Kompass öffnen','#muster-angebot','Experience kennenlernen · 19,95 €'],selbst:['Entdecke deine persönlichen Perspektiven.','ICS-Kompasswelt-Panorama.html','Kompasswelt öffnen','#report-angebot','Persönlichen Report kennenlernen · 49 €'],ruhe:['Nimm dir bewusst Raum für dich.','ics-bodycode-erlebniswelt.html','Body Code erleben','#begleitung','Persönliche Begleitung entdecken']};choices.addEventListener('click',e=>{const b=e.target.closest('button[data-choice]');if(!b)return;choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const r=routes[b.dataset.choice];out.replaceChildren();const p=document.createElement('p');p.textContent=r[0];out.append(p);for(let i=1;i<5;i+=2){const a=document.createElement('a');a.href=r[i];a.textContent=r[i+1]+' →';out.append(a);}})})();</script></body>
+</html>
